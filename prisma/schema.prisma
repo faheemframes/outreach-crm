@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Prospect {
+  id                  String     @id @default(cuid())
+  companyName         String
+  website             String?
+  industry            String
+  city                String
+  contactName         String
+  role                String
+  linkedinUrl         String?
+  businessObservation String     @default("")
+  identifiedProblem   String     @default("")
+  suggestedService    String     @default("")
+  analysisReasoning   String     @default("")
+  isHypothesis        Boolean    @default(true)
+  contactChannel      String     @default("LinkedIn")
+  status              String     @default("New")
+  lastContactDate     DateTime?
+  nextFollowUpDate    DateTime?
+  nextActionNote      String     @default("")
+  isFictional         Boolean    @default(false)
+  messages            Message[]
+  activities          Activity[]
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
+
+  @@index([status])
+  @@index([industry])
+  @@index([nextFollowUpDate])
+}
+
+model Message {
+  id          String    @id @default(cuid())
+  prospectId  String
+  prospect    Prospect  @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  type        String
+  subject     String?
+  content     String
+  generatedBy String    @default("mock")
+  status      String    @default("draft")
+  sentAt      DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([prospectId])
+}
+
+model Activity {
+  id         String   @id @default(cuid())
+  prospectId String
+  prospect   Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  kind       String
+  summary    String
+  createdAt  DateTime @default(now())
+
+  @@index([prospectId])
+}
