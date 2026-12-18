@@ -8,6 +8,25 @@ It helps business development teams research target businesses, form operational
 
 ---
 
+## UI Preview
+
+### Live Outreach Dashboard
+![Outreach CRM Dashboard](docs/screenshots/dashboard.png)
+
+### Prospect Management
+![Prospect Management Table](docs/screenshots/prospects.png)
+
+### Prospect Detail & AI Message Studio
+![Prospect Detail and AI Message Personalisation Studio](docs/screenshots/prospect-detail.png)
+
+### 10-Stage Outreach Pipeline
+![10-Stage Outreach Pipeline Kanban](docs/screenshots/pipeline.png)
+
+### AI Business Analysis Lab
+![AI Business Analysis Lab](docs/screenshots/analysis.png)
+
+---
+
 ## Features
 
 - **Live Dashboard (`/`)**: Tracks total prospects, researched leads, contacted leads, replies (with reply rate %), qualified leads, calls booked, and deals won — all calculated live from SQLite via Prisma. Includes stage distribution bars, urgent follow-ups, industry/service breakdowns, and recent activity.
@@ -147,6 +166,8 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ```text
 outreach-crm/
+├── docs/
+│   └── screenshots/           # Rendered frontend UI previews
 ├── prisma/
 │   ├── schema.prisma          # SQLite schema (Prospect, Message, Activity)
 │   ├── migrations/            # Prisma SQL migrations
